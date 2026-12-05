@@ -1,0 +1,455 @@
+{
+  "updated": "2026-11-29",
+  "sources": [
+    {
+      "id": "POG",
+      "title": "Projekt POG, konsultacje listopad 2026 (BIP)",
+      "url": "https://bip.jelcz-laskowice.pl/a,25098,3konsultacje-spoleczne.html"
+    },
+    {
+      "id": "APP",
+      "title": "GISON • zbiór granic MPZP",
+      "url": "https://administracja.gison.pl/mpzp/Plan/DownloadAppAsGml?profil=jelczlaskowice&typ=MPZP"
+    },
+    {
+      "id": "N01",
+      "title": "Miłoszyce Północ • uchwała XXXVII/331/2001",
+      "url": "https://rastry.gison.pl/mpzp-public/jelczlaskowice/uchwaly/U_2001_331_XXXVII.pdf"
+    },
+    {
+      "id": "NR",
+      "title": "Miłoszyce Północ • rysunek GeoTIFF",
+      "url": "https://rastry.gison.pl/tiff/jelczlaskowice_2000/Z01_2001_331_XXXVII_nowy.tif"
+    },
+    {
+      "id": "W09",
+      "title": "Miłoszyce Zachód • uchwała XLII/279/2009",
+      "url": "https://rastry.gison.pl/mpzp-public/jelczlaskowice/uchwaly/U_2009_279_XLII.pdf"
+    },
+    {
+      "id": "WR",
+      "title": "Miłoszyce Zachód • rysunek GeoTIFF",
+      "url": "https://rastry.gison.pl/tiff/jelczlaskowice_2000/Z01_2009_279_XLII_nowy.tif"
+    },
+    {
+      "id": "I09",
+      "title": "Miłoszyce Inżynierska • uchwała XLIV/295/2009",
+      "url": "https://rastry.gison.pl/mpzp-public/jelczlaskowice/uchwaly/U_2009_295_XLIV.pdf"
+    },
+    {
+      "id": "IR",
+      "title": "Miłoszyce Inżynierska • rysunek GeoTIFF",
+      "url": "https://rastry.gison.pl/tiff/jelczlaskowice_2000/Z01_2009_295_XLIV_nowy.tif"
+    },
+    {
+      "id": "O09",
+      "title": "Miłoszyce Obwodnica • uchwała XLII/280/2009",
+      "url": "https://rastry.gison.pl/mpzp-public/jelczlaskowice/uchwaly/U_2009_280_XLII.pdf"
+    },
+    {
+      "id": "O10",
+      "title": "Wyrok II SA/Wr 221/10 dotyczący części planu Obwodnica",
+      "url": "https://rastry.gison.pl/mpzp-public/jelczlaskowice/uchwaly/U_2009_280_XLII_wyrok.pdf"
+    },
+    {
+      "id": "REG",
+      "title": "Zestawienie planów i zmian, Dz. Urz. Woj. Doln. z 2023 r. poz. 4608",
+      "url": "https://edzienniki.duw.pl/WDU_D/2023/4608/akt.pdf"
+    },
+    {
+      "id": "UPZP",
+      "title": "Ustawa o planowaniu i zagospodarowaniu przestrzennym • tekst ujednolicony",
+      "url": "https://eli.gov.pl/api/acts/DU/2026/538/text/U/D20260538Lj.pdf"
+    },
+    {
+      "id": "FORM",
+      "title": "Ministerialny formularz pisma dotyczącego aktu planowania przestrzennego",
+      "url": "https://www.gov.pl/web/rozwoj-technologia/formularz-pisma-dotyczacego-aktu-planowania-przestrzennego"
+    },
+    {
+      "id": "KONS",
+      "title": "Ogłoszenie burmistrza z 4 listopada 2026 r. i harmonogram konsultacji",
+      "url": "https://jelcz-laskowice.pl/aktualnosci/przystepujemy-do-konsultacji-planu-ogolnego-gminy.html"
+    }
+  ],
+  "legal": [
+    {
+      "text": "Art. 34 ust. 1a zachowuje moc dotychczasowych MPZP po wejściu w życie planu ogólnego. Dla poszczególnych terenów stosuje się właściwy obowiązujący plan oraz jego zmiany.",
+      "sources": [
+        "UPZP"
+      ]
+    },
+    {
+      "text": "Art. 20 ust. 3 i 4 określa zasady zgodności przyszłego MPZP z planem ogólnym, m.in. w zakresie profilu funkcjonalnego, minimalnej powierzchni biologicznie czynnej i maksymalnej intensywności nadziemnej, z wyjątkami ustawowymi. Wysokość i udział zabudowy odczytane z GML są parametrami projektu. Ich automatyczne przeniesienie do przyszłego MPZP nie wynika z art. 20 ust. 3.",
+      "sources": [
+        "UPZP"
+      ]
+    },
+    {
+      "text": "Art. 8g ust. 1–2 dotyczy formy pisma, danych wnoszącego oraz oświadczenia o związku z nieruchomością. Art. 1 ust. 2–3 pozwala uzasadnić uwagę ochroną środowiska, zdrowia, ładu przestrzennego oraz potrzebą wyważenia interesów.",
+      "sources": [
+        "UPZP"
+      ]
+    }
+  ],
+  "north": [
+    {
+      "symbol": "1P",
+      "old": "Produkcja, magazynowanie i składowanie.",
+      "basis": "§ 4 ust. 2 pkt 1",
+      "zone": "40SP",
+      "xy": [
+        6452430.62,
+        5658270.55
+      ],
+      "distance": 89.7,
+      "status": "POTWIERDZONE",
+      "relation": "Punkt kontrolny leży w 40SP, w odległości 89,7 m od granicy tej strefy.",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ]
+    },
+    {
+      "symbol": "2P",
+      "old": "Produkcja, magazynowanie i składowanie.",
+      "basis": "§ 4 ust. 2 pkt 2",
+      "zone": "40SP",
+      "xy": [
+        6452665.83,
+        5658317.98
+      ],
+      "distance": 146.6,
+      "status": "POTWIERDZONE",
+      "relation": "Punkt kontrolny leży w 40SP, w odległości 146,6 m od granicy tej strefy.",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ]
+    },
+    {
+      "symbol": "3P",
+      "old": "Produkcja, magazynowanie i składowanie.",
+      "basis": "§ 4 ust. 2 pkt 3",
+      "zone": "40SP",
+      "xy": [
+        6452902.97,
+        5658172.79
+      ],
+      "distance": 95.4,
+      "status": "POTWIERDZONE",
+      "relation": "Punkt kontrolny leży w 40SP, w odległości 95,4 m od granicy tej strefy.",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ]
+    },
+    {
+      "symbol": "4P",
+      "old": "Produkcja, magazynowanie i składowanie.",
+      "basis": "§ 4 ust. 2 pkt 4",
+      "zone": "40SP",
+      "xy": [
+        6453076.24,
+        5658064.39
+      ],
+      "distance": 59.6,
+      "status": "POTWIERDZONE",
+      "relation": "Punkt kontrolny leży w 40SP, w odległości 59,6 m od granicy tej strefy.",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ]
+    },
+    {
+      "symbol": "25ZP",
+      "old": "Park publiczny. Dopuszczono alejki piesze, wykluczono obiekty kubaturowe. Nasadzenia muszą uwzględniać wodociąg.",
+      "basis": "§ 4 ust. 2 pkt 19",
+      "zone": "40SP",
+      "xy": [
+        6452352.21,
+        5658320.88
+      ],
+      "distance": 8.7,
+      "status": "POTWIERDZONE",
+      "relation": "Punkt kontrolny leży w 40SP, w odległości 8,7 m od granicy tej strefy.",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ]
+    },
+    {
+      "symbol": "27ZR",
+      "old": "Zieleń rekreacyjna łącząca kompleksy leśne. Zakaz obiektów kubaturowych. Określono ścieżki i dojazdy do 1P.",
+      "basis": "§ 4 ust. 2 pkt 21",
+      "zone": "40SP",
+      "xy": [
+        6452515.8,
+        5658250.23
+      ],
+      "distance": 78.4,
+      "status": "POTWIERDZONE",
+      "relation": "Punkt kontrolny leży w 40SP, w odległości 78,4 m od granicy tej strefy.",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ]
+    },
+    {
+      "symbol": "31ZR",
+      "old": "Zieleń rekreacyjna w strefie kontrolowanej gazociągu. Plan wymaga swobodnego dostępu serwisowego i wyklucza zabudowę.",
+      "basis": "§ 4 ust. 2 pkt 24",
+      "zone": "40SP",
+      "xy": [
+        6452801.34,
+        5658245.39
+      ],
+      "distance": 108.5,
+      "status": "POTWIERDZONE",
+      "relation": "Punkt kontrolny leży w 40SP, w odległości 108,5 m od granicy tej strefy.",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ]
+    },
+    {
+      "symbol": "35KS",
+      "old": "Parking i garaże z obsługą od 6KL. Plan przewiduje możliwość połączenia z terenem 2P.",
+      "basis": "§ 4 ust. 2 pkt 25",
+      "zone": "40SP",
+      "xy": [
+        6452716.16,
+        5658185.38
+      ],
+      "distance": 46.5,
+      "status": "POTWIERDZONE",
+      "relation": "Punkt kontrolny leży w 40SP, w odległości 46,5 m od granicy tej strefy.",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ]
+    },
+    {
+      "symbol": "6KL",
+      "old": "Ulica lokalna o szerokości 14 m w liniach rozgraniczających. Plan reguluje także odstęp jezdni od gazociągu.",
+      "basis": "§ 4 ust. 2 pkt 33",
+      "zone": "40SP",
+      "xy": [
+        6452763.59,
+        5658218.28
+      ],
+      "distance": 91.3,
+      "status": "POTWIERDZONE",
+      "relation": "Punkt kontrolny leży w 40SP, w odległości 91,3 m od granicy tej strefy.",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ]
+    },
+    {
+      "symbol": "8KD",
+      "old": "Ulica dojazdowa o szerokości 10 m w liniach rozgraniczających.",
+      "basis": "§ 4 ust. 2 pkt 35",
+      "zone": "40SP",
+      "xy": [
+        6452525.48,
+        5658257.97
+      ],
+      "distance": 87.1,
+      "status": "POTWIERDZONE",
+      "relation": "Punkt kontrolny leży w 40SP, w odległości 87,1 m od granicy tej strefy.",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ]
+    },
+    {
+      "symbol": "1KZ",
+      "old": "Ulica zbiorcza o szerokości 20 m w liniach rozgraniczających.",
+      "basis": "§ 4 ust. 2 pkt 28",
+      "zone": "6SI",
+      "xy": [
+        6452470.3,
+        5658167.95
+      ],
+      "distance": 8.2,
+      "status": "POTWIERDZONE",
+      "relation": "Punkt kontrolny leży w 6SI, w odległości 8,2 m od granicy tej strefy.",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ]
+    },
+    {
+      "symbol": "6 RPO/U",
+      "old": "Obsługa rolnictwa i usługi. Dla określonych obiektów obowiązuje linia odsunięta o 50 m od granic terenów mieszkaniowych.",
+      "basis": "§ 4 ust. 2 pkt 6 lit. a–d, j",
+      "zone": "50SU",
+      "xy": [
+        6453080.11,
+        5657902.75
+      ],
+      "distance": 63.1,
+      "status": "POTWIERDZONE",
+      "relation": "Punkt kontrolny leży w 50SU, w odległości 63,1 m od granicy tej strefy.",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "MP-01",
+      "zone": "40SP",
+      "location": "Miłoszyce Północ",
+      "title": "Zieleń wydzielona w MPZP wewnątrz 40SP",
+      "old": "25ZP chroni zieleń parkową, 27ZR ciąg ekologiczny, a 31ZR pas zieleni nad gazociągiem.",
+      "proposed": "W każdym z tych trzech terenów potwierdzono punkt w strefie gospodarczej.",
+      "consequences": "Przyszła zmiana MPZP może inaczej wyznaczyć zieleń. Wskaźnik powierzchni biologicznie czynnej nie określa przebiegu korytarza.",
+      "priority": "wysoki",
+      "status": "POTWIERDZONE",
+      "sources": [
+        "N01",
+        "NR",
+        "POG",
+        "UPZP"
+      ],
+      "action": "Wnoszę o wydzielenie ciągłych pasów zieleni po sprawdzeniu pełnego przebiegu 25ZP, 27ZR i 31ZR oraz o przedstawienie wariantu chroniącego te funkcje.",
+      "updated": "2026-11-29"
+    },
+    {
+      "id": "MP-02",
+      "zone": "50SU",
+      "location": "Miłoszyce Północ",
+      "title": "Odsunięcie uciążliwych obiektów od mieszkań",
+      "old": "W 6 RPO/U § 4 ust. 2 pkt 6 lit. j ustala linię lokalizacji określonych obiektów 50 m od terenów mieszkaniowych.",
+      "proposed": "Punkt kontrolny na 6 RPO/U przypada w 50SU.",
+      "consequences": "Utrzymanie tej ochrony przy zmianie miejscowego planu wymaga odrębnej analizy jej przebiegu.",
+      "priority": "wysoki",
+      "status": "POTWIERDZONE",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ],
+      "action": "Wnoszę o pokazanie relacji 50SU do pasa ochronnego z § 4 ust. 2 pkt 6 lit. j i wydzielenie funkcji, które pozwolą go zachować.",
+      "updated": "2026-11-29"
+    },
+    {
+      "id": "MP-03",
+      "zone": "6SI",
+      "location": "Miłoszyce Północ",
+      "title": "Ciągłość korytarza ulicy zbiorczej",
+      "old": "1KZ ma 20 m w liniach rozgraniczających.",
+      "proposed": "Sprawdzony punkt ulicy 1KZ leży w strefie infrastrukturalnej 6SI.",
+      "consequences": "Ochrona całego przebiegu i powiązań z drogami lokalnymi wymaga sprawdzenia obu końców rezerwy.",
+      "priority": "średni",
+      "status": "POTWIERDZONE",
+      "sources": [
+        "N01",
+        "NR",
+        "POG"
+      ],
+      "action": "Wnoszę o przedstawienie na mapie ciągłości rezerwy 1KZ oraz dojazdów z terenów gospodarczych.",
+      "updated": "2026-11-29"
+    },
+    {
+      "id": "MP-04",
+      "zone": "22SP",
+      "location": "Miłoszyce Inżynierska",
+      "title": "Porównanie wysokości na terenie produkcyjnym",
+      "old": "§ 15 ust. 2 pkt 1 uchwały przewiduje 18 m dla budynków na terenie P, z wyjątkiem dotyczącym istniejących wyższych obiektów.",
+      "proposed": "W projekcie 22SP zapisano 25 m.",
+      "consequences": "Różnica 7 m między dokumentami wymaga uzasadnienia krajobrazowego. Obowiązujące ograniczenie na terenie P wynika z MPZP.",
+      "priority": "wysoki",
+      "status": "POTWIERDZONE",
+      "sources": [
+        "I09",
+        "IR",
+        "POG",
+        "UPZP"
+      ],
+      "action": "Wnoszę o przedstawienie uzasadnienia parametru 25 m i rozpatrzenie wariantu 18 m z zachowaniem zieleni oraz rowów.",
+      "updated": "2026-11-29"
+    },
+    {
+      "id": "MP-05",
+      "zone": "6SU",
+      "location": "Miłoszyce Zachód",
+      "title": "Pola i las w projektowanej strefie usługowej",
+      "old": "Rysunek MPZP wyodrębnia tereny rolnicze i leśne.",
+      "proposed": "Na rysunku z granicą 6SU widać fragmenty R i ZL. Profil dodatkowy 6SU obejmuje składy i magazyny.",
+      "consequences": "Przy przyszłej zmianie MPZP mogą zmienić się możliwości inwestowania. Brak pomiaru powierzchni działek przeznaczonych do zmiany.",
+      "priority": "wysoki",
+      "status": "POTWIERDZONE",
+      "sources": [
+        "W09",
+        "WR",
+        "POG"
+      ],
+      "action": "Wnoszę o zachowanie funkcji rolnej i leśnej we wskazanych częściach oraz o uzasadnienie profilu magazynowego tej strefy.",
+      "updated": "2026-11-29"
+    },
+    {
+      "id": "MP-06",
+      "zone": "227SU",
+      "location": "Miłoszyce Obwodnica",
+      "title": "Rezerwa drogowa i profil usług",
+      "old": "Zasięg planu Obwodnica obejmuje różne tereny. Część planu objęła nieważność, a część zmienił plan Asnyka.",
+      "proposed": "227SU wymaga zestawienia z liniami rozgraniczającymi drogi oraz ustaleniami aktualnymi dla poszczególnych terenów.",
+      "consequences": "Sam wspólny zasięg obu dokumentów nie rozstrzyga o zajęciu pasa drogowego.",
+      "priority": "średni",
+      "status": "NIEZWERYFIKOWANE",
+      "sources": [
+        "O09",
+        "O10",
+        "REG",
+        "POG"
+      ],
+      "action": "Wnoszę o mapę relacji strefy do rezerwy drogowej oraz wyjaśnienie organizacji dojazdu.",
+      "updated": "2026-11-29"
+    },
+    {
+      "id": "MP-07",
+      "zone": "141SJ",
+      "location": "Miłoszyce Północ",
+      "title": "Sąsiedztwo funkcji mieszkaniowej i gospodarczej",
+      "old": "Dla sąsiedztwa domów znaczenie mają rzeczywiste położenie zabudowy, ruch i źródła hałasu.",
+      "proposed": "141SJ jest strefą mieszkaniową w sąsiedztwie 40SP.",
+      "consequences": "Bez lokalizacji źródeł emisji i modelu ruchu brak podstaw do określenia poziomu hałasu i uciążliwości dla konkretnego budynku.",
+      "priority": "wysoki",
+      "status": "WSTĘPNE",
+      "sources": [
+        "POG",
+        "NR"
+      ],
+      "action": "Wnoszę o porównanie wariantów oddzielenia zabudowy mieszkaniowej od terenów gospodarczych oraz analizę skumulowanego ruchu i hałasu.",
+      "updated": "2026-11-29"
+    }
+  ],
+  "consultation": {
+    "deadline": "2026-12-10",
+    "meeting": "2 grudnia 2026 r., UMiG Jelcz-Laskowice, Witosa 24. Spotkanie 17.00–18.00, dyżur projektanta 18.10–19.30.",
+    "form": "https://www.gov.pl/web/rozwoj-technologia/formularz-pisma-dotyczacego-aktu-planowania-przestrzennego",
+    "how": "Przenieś treść uwagi do formularza ministerialnego. Wybierz „uwaga do konsultowanego projektu aktu” i „plan ogólny gminy”. Dołącz mapę. Ogłoszenie wskazuje urząd przy ul. Witosa 24, 55-220 Jelcz-Laskowice, e-mail um.info@jelcz-laskowice.pl oraz e-Doręczenia AE:PL-32868-16335-ACRDI-32.",
+    "sources": [
+      "KONS",
+      "FORM",
+      "UPZP"
+    ]
+  },
+  "note": "Status POTWIERDZONE odnosi się do odczytu dokumentu lub wyniku obliczenia. Konsekwencje przyszłej zmiany MPZP są warunkowe. Punkty wskazują udokumentowane miejsca wewnątrz wydzieleń. Dokładny przebieg ich wszystkich granic i bilans powierzchni wymagają wektoryzacji."
+}

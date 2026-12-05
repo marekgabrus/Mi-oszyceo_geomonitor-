@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pl">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>GeoMonitor · Miłoszyceco</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <div class="brandmark">
+        <svg
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            d="m5 21 10-12 8 6 6-7 7 5M4 27l12-13 8 6 7-7 6 4M5 32l12-12 8 6 7-7 5 4"
+          />
+        </svg>
+      </div>
+      <div class="brand">GeoMonitor<small>MIŁOSZYCECO</small></div>
+      <span class="headersep"></span>
+      <div class="place">Miłoszyce <small>Gmina Jelcz-Laskowice</small></div>
+      <div class="spacer"></div>
+      <button id="share">Udostępnij widok</button
+      ><button class="primary" id="export">Eksportuj</button>
+    </header>
+    <main>
+      <aside id="side">
+        <div class="tabs">
+          <button id="hidePanel" aria-label="Zamknij panel">×</button
+          ><button data-tab="map" class="active">Mapa</button
+          ><button data-tab="risk">Potencjalne zagrożenia</button
+          ><button data-tab="tools">Analiza</button>
+        </div>
+        <div id="sidebody">
+          <section id="mapPanel">
+            <h2>Panel mapy</h2>
+            <label for="search">Wyszukaj na mapie</label
+            ><input
+              id="search"
+              list="suggest"
+              placeholder="Strefa, adres lub działka…"
+              autocomplete="off"
+            /><datalist id="suggest"></datalist>
+            <p id="searchMsg"></p>
+            <h3>Tryb porównania</h3>
+            <div id="modes"></div>
+            <h3>Warstwy mapy</h3>
+            <div id="layers"></div>
+            <h3>Legenda projektu</h3>
+            <div id="legend"></div>
+          </section>
+          <section id="riskPanel" hidden>
+            <h2>Rejestr potencjalnych zagrożeń</h2>
+            <div id="risks"></div>
+          </section>
+          <section id="toolsPanel" hidden>
+            <h2>Analiza terenu</h2>
+            <label for="tool">Narzędzie</label
+            ><select id="tool">
+              <option value="select">Karta strefy</option>
+              <option value="buffer">Otoczenie punktu</option>
+              <option value="line">Długość linii</option>
+              <option value="area">Powierzchnia poligonu</option>
+              <option value="intersection">
+                Przecięcie poligonu ze strefą
+              </option>
+              <option value="gap">Odległość granic dwóch stref</option></select
+            ><label for="radius">Promień analizy [m]</label
+            ><input
+              type="number"
+              id="radius"
+              value="500"
+              min="1"
+              max="20000"
+              list="radii"
+            /><datalist id="radii">
+              <option>100</option>
+              <option>250</option>
+              <option>500</option>
+              <option>1000</option>
+              <option>2000</option>
+            </datalist>
+            <p id="hint"></p>
+            <button id="clear">Wyczyść pomiar</button>
+            <div id="analysis"></div>
+          </section>
+        </div>
+        <footer>
+          <span class="dot"></span> Dane projektu · listopad 2026
+          <small>v1.0.1</small>
+        </footer>
+      </aside>
+      <article>
+        <div class="maphead">
+          <div>
+            <small>BETA – materiał poglądowy</small>
+            <h1>Porównanie planów</h1>
+          </div>
+          <div>
+            <button id="home">Miłoszyce</button>
+            <button class="focus" id="north">⌖ &nbsp; Strefa 40SP</button>
+          </div>
+        </div>
+        <div id="stage">
+          <canvas
+            id="canvas"
+            tabindex="0"
+            aria-label="Mapa planów. Strzałki przesuwają mapę, plus i minus zmieniają skalę."
+          ></canvas>
+          <div class="badges">
+            <b id="leftBadge">MPZP · stan obowiązujący</b
+            ><b id="rightBadge">POG · projekt</b>
+          </div>
+          <div
+            id="divider"
+            role="slider"
+            aria-label="Podział porównania"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            tabindex="0"
+          >
+            <i>‹ ›</i>
+          </div>
+          <div class="zoom">
+            <button id="plus" aria-label="Przybliż">+</button
+            ><button id="minus" aria-label="Oddal">−</button>
+          </div>
+          <div id="mapStatus">Wczytywanie danych…</div>
+          <button id="mobile">Panel mapy</button>
+        </div>
+        <div class="mapfoot">
+          <span id="position">PL-2000 / strefa 6</span><span id="scale"></span>
+        </div>
+      </article>
+    </main>
+    <dialog id="welcome" aria-labelledby="welcomeTitle"><div class="dialoghead"><h2 id="welcomeTitle">GeoMonitor · informacja o mapie</h2></div><div class="welcomeBody">
+      <p>GeoMonitor jest niezależną inicjatywą społeczną o charakterze informacyjnym i poglądowym. Aplikacja może zawierać błędy, nieścisłości oraz niekompletne dane. Informacje należy weryfikować z oficjalną dokumentacją gminy. Projekt planu ogólnego nie zmienia automatycznie obowiązujących MPZP.</p>
+      <p>Aplikacja nie uwzględnia obszarów uzupełnienia zabudowy (OUZ).</p>
+      <p><a href="https://bip.jelcz-laskowice.pl/a,25098,3konsultacje-spoleczne.html" target="_blank" rel="noopener noreferrer">Dokumentacja konsultacyjna w BIP gminy</a></p>
+      <button id="understood" class="primary">Rozumiem</button></div></dialog>
+    <dialog id="dialog">
+      <div class="dialoghead">
+        <div>
+          <small id="eyebrow"></small>
+          <h2 id="title"></h2>
+        </div>
+        <button id="close" aria-label="Zamknij">✕</button>
+      </div>
+      <div id="dialogbody"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script src="vendor/jspdf.js"></script>
+    <script src="vendor/polygon-clipping.js"></script>
+    <script src="geometry.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

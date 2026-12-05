@@ -1,0 +1,13 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const root = path.resolve(__dirname, '..');
+const name = 'Z01_2009_279_XLII_nowy.png';
+const target = path.join(root, 'dist', 'data', 'rasters', name);
+const expected = '942f5fd2d3fd0101fd19069040df91b7b04e19eebbe2f02971c5d27bf1b53eab';
+const original = Buffer.concat([0,1,2].map(n => fs.readFileSync(path.join(root, 'assets-parts', name+'.part'+n))));
+const actual = crypto.createHash('sha256').update(original).digest('hex');
+if (original.length !== 3443056 || actual !== expected) throw new Error('Raster integrity check failed: '+actual);
+fs.mkdirSync(path.dirname(target), {recursive:true});
+fs.writeFileSync(target, original);
+console.log('GeoMonitor v1.0.1: original raster restored and SHA-256 verified');
