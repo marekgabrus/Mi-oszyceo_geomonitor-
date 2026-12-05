@@ -1,0 +1,231 @@
+{
+  "version": "1.0.1",
+  "sourceCommit": "faf82101b82b116059bee75b10da961ccde71b71",
+  "files": [
+    {
+      "path": "assets-parts/Z01_2009_279_XLII_nowy.png.part0",
+      "size": 1500000,
+      "sha": "1091029fc024582ae8754141af256e27541c37d1"
+    },
+    {
+      "path": "assets-parts/Z01_2009_279_XLII_nowy.png.part1",
+      "size": 1500000,
+      "sha": "9ba8930bd75ed0f79c98ba6a41aaa242698eb3cc"
+    },
+    {
+      "path": "assets-parts/Z01_2009_279_XLII_nowy.png.part2",
+      "size": 443056,
+      "sha": "afc21d476faa7480c8e2d4d644081b6a2c713f3a"
+    },
+    {
+      "path": "dist/app.js",
+      "size": 42015,
+      "sha": "dd852b42284b326d9de3fbf5e9a33b5f2aa3bdac"
+    },
+    {
+      "path": "dist/data/context.json",
+      "size": 70702,
+      "sha": "967e303fea6bf943d0f68b6e0247677894989817"
+    },
+    {
+      "path": "dist/data/context/buildings.png",
+      "size": 721645,
+      "sha": "0c611c1d0c1a49291e098422a10e8be5d723059c"
+    },
+    {
+      "path": "dist/data/context/forest.png",
+      "size": 910625,
+      "sha": "531454d45ae62ee693ba7e2c9f9963c156de7f87"
+    },
+    {
+      "path": "dist/data/context/green.png",
+      "size": 520866,
+      "sha": "cf5e05574ecbebb3b69181622762f5aea7ce0145"
+    },
+    {
+      "path": "dist/data/context/industrial.png",
+      "size": 112219,
+      "sha": "eaae12b6d3a391569f9667288f42129ef71aa6d5"
+    },
+    {
+      "path": "dist/data/context/infrastructure.png",
+      "size": 279323,
+      "sha": "46be69536d74a969fff5ff2e1496877f5e7320f4"
+    },
+    {
+      "path": "dist/data/context/ortho.jpg",
+      "size": 2468116,
+      "sha": "c0423720aceeb9e95d01c50b40a36e4be896c19b"
+    },
+    {
+      "path": "dist/data/context/roads.png",
+      "size": 660676,
+      "sha": "ddce5687f7d6757ca99fb8dab8ba51927ca6650d"
+    },
+    {
+      "path": "dist/data/context/topo.jpg",
+      "size": 3020306,
+      "sha": "c32b7267b3df5239b695127505a63b3453e54eb5"
+    },
+    {
+      "path": "dist/data/context/water.png",
+      "size": 208622,
+      "sha": "47d8c42a0629292abe373407ecb29aba1cc6790f"
+    },
+    {
+      "path": "dist/data/evidence.json",
+      "size": 16222,
+      "sha": "8213db35e95a7e10d972258b3f07b85d7b299c30"
+    },
+    {
+      "path": "dist/data/gis-manifest.json",
+      "size": 982,
+      "sha": "9020c3150682700dc08878db9663769ade6b0648"
+    },
+    {
+      "path": "dist/data/parcels.json",
+      "size": 1078644,
+      "sha": "a26f30e729114cb2a8aed0ef9237418dae04a619"
+    },
+    {
+      "path": "dist/data/plans.json",
+      "size": 148281,
+      "sha": "da5c11a09dd4a7ea0b392fadfb769676255cee6b"
+    },
+    {
+      "path": "dist/data/raster-import-errors.json",
+      "size": 2,
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "dist/data/rasters.json",
+      "size": 13431,
+      "sha": "566b3755d4862e59cee97dc134323ed90e04ec8f"
+    },
+    {
+      "path": "dist/data/rasters/Z01_2001_331_XXXVII_nowy.png",
+      "size": 830136,
+      "sha": "b24bb11c0c74936e7ab5c37af8dbb6e0d1cfa30d"
+    },
+    {
+      "path": "dist/data/rasters/Z01_2001_348_XXXIX_nowy.png",
+      "size": 154952,
+      "sha": "7a268994c1cc394e034b0357fa93806c1d701fb2"
+    },
+    {
+      "path": "dist/data/rasters/Z01_2003_44_IX_nowy.png",
+      "size": 232328,
+      "sha": "ea7ef4aeae9cae957f927473145b46afbc6b2b6e"
+    },
+    {
+      "path": "dist/data/rasters/Z01_2003_59_XIII_nowy.png",
+      "size": 145674,
+      "sha": "a3bac77c6c96424382ccc01347c03c2821fa4e10"
+    },
+    {
+      "path": "dist/data/rasters/Z01_2009_280_XLII_nowy.png",
+      "size": 264302,
+      "sha": "f4144f66b503d0b6b72b5f17fdc7bc94d9ef705f"
+    },
+    {
+      "path": "dist/data/rasters/Z01_2009_295_XLIV_nowy.png",
+      "size": 1591374,
+      "sha": "64c7958ae12a6845de749ea70070e3162f2aa20a"
+    },
+    {
+      "path": "dist/data/rasters/Z01_2012_121_XX_nowy.png",
+      "size": 2417797,
+      "sha": "0a8e6be1d6637df76b26c5fc1091d8243b9cefb7"
+    },
+    {
+      "path": "dist/data/rasters/Z01_2013_271_XXXVII_nowy.png",
+      "size": 2210228,
+      "sha": "0e2d76da4dd91bf0055d4cb9a1da510c9a9b1e2a"
+    },
+    {
+      "path": "dist/data/rasters/Z01_2013_272_XXXVII_nowy.png",
+      "size": 1294278,
+      "sha": "bc1f0d5ff2b9e6705b7c2c8b71554ac0e1e98125"
+    },
+    {
+      "path": "dist/data/rasters/Z01_2016_181_XXI_nowy.png",
+      "size": 724503,
+      "sha": "775efe30857a6970767fecded363a33cc2c95e60"
+    },
+    {
+      "path": "dist/data/rasters/Z01_2018_384_XLIX_nowy.png",
+      "size": 1390303,
+      "sha": "57bc2c249ea6078b2e56ceec7a4ddadcf16b7ab9"
+    },
+    {
+      "path": "dist/data/rasters/Z01a_2000_222_XXIV_nowy.png",
+      "size": 886497,
+      "sha": "241d956e9a2cc21eef8aa52a354e47b992198037"
+    },
+    {
+      "path": "dist/data/rasters/Z01b_2000_222_XXIV_nowy.png",
+      "size": 1344838,
+      "sha": "427850a4db9ee2f33cbd71142ba782608c926f57"
+    },
+    {
+      "path": "dist/data/zones.json",
+      "size": 1870989,
+      "sha": "769167ee0b59e545c0b9a51124e59e26c6481f1a"
+    },
+    {
+      "path": "dist/geometry.js",
+      "size": 3976,
+      "sha": "6fe797c0243796a0770fce228a84a5a734bca8e4"
+    },
+    {
+      "path": "dist/index.html",
+      "size": 6179,
+      "sha": "3b58fda68b6d4d1d004792a64ddb653a6c4b591b"
+    },
+    {
+      "path": "dist/style.css",
+      "size": 8684,
+      "sha": "9963018e51fef8d6c4a9386ac5d0e66848d40dc4"
+    },
+    {
+      "path": "dist/vendor/GeoSans.ttf",
+      "size": 91804,
+      "sha": "7b157a9785b386484c9d5a2e994ca4b78652a38b"
+    },
+    {
+      "path": "dist/vendor/LICENSE-DejaVu.txt",
+      "size": 3859,
+      "sha": "b3d93a1235a82213fbc451853317c40e62ed9272"
+    },
+    {
+      "path": "dist/vendor/LICENSE-jspdf.txt",
+      "size": 1142,
+      "sha": "dc7d3a9fa305defebad6cb88ba4cd9776f26fcd3"
+    },
+    {
+      "path": "dist/vendor/LICENSE-polygon-clipping.md",
+      "size": 1327,
+      "sha": "0c7f4283a4131ec69d72bc35121dde223e5e9992"
+    },
+    {
+      "path": "dist/vendor/jspdf.js",
+      "size": 419224,
+      "sha": "1258f45007a88e977cc52e59413af1034cf651fe"
+    },
+    {
+      "path": "dist/vendor/polygon-clipping.js",
+      "size": 29106,
+      "sha": "f3a6f7dde586ea0a44fa95ae223ca8fb3ca1e604"
+    },
+    {
+      "path": "scripts/restore-raster.cjs",
+      "size": 819,
+      "sha": "7bc7065de9dec3147b8f2508e5054a783821ef04"
+    }
+  ],
+  "restoredRaster": {
+    "path": "dist/data/rasters/Z01_2009_279_XLII_nowy.png",
+    "size": 3443056,
+    "sha256": "942f5fd2d3fd0101fd19069040df91b7b04e19eebbe2f02971c5d27bf1b53eab"
+  }
+}
