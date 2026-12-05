@@ -3,7 +3,7 @@ const fs = require('node:fs/promises');
 const { chromium, devices } = require('playwright');
 const url = 'http://127.0.0.1:8000/';
 (async () => {
-  const browser = await chromium.launch({headless:true});
+  const browser = await chromium.launch({headless:true,...(process.env.GEOMONITOR_CHROME ? {executablePath:process.env.GEOMONITOR_CHROME} : {})});
   try {
     for (const [label, opts] of [
       ['desktop', {viewport:{width:1440,height:900}}],
@@ -12,8 +12,9 @@ const url = 'http://127.0.0.1:8000/';
       const ctx = await browser.newContext({...opts,acceptDownloads:true});
       const page = await ctx.newPage();
       const errors = [];
-      page.on('pageerror', e => errors.push(e.message));
+      page.on('pageerror', e => {errors.push(e.message); console.error(label+' PAGE ERROR: '+e.stack);});
       page.on('response', r => {if(r.url().startsWith(url) && r.status()>=400) errors.push(r.status()+' '+r.url());});
+      console.log('START '+label);
       await page.goto(url);
       await page.locator('#welcome[open]').waitFor();
       await page.locator('#understood').click();
@@ -22,11 +23,13 @@ const url = 'http://127.0.0.1:8000/';
       const before=await slider.getAttribute('aria-valuenow');
       await slider.press('ArrowRight');
       await page.waitForFunction(v=>document.querySelector('#divider').getAttribute('aria-valuenow')!==v,before);
+      console.log('PASS '+label+' boot and slider');
       if(label==='mobile') await page.locator('#mobile').click();
       await page.locator('#search').fill('40SP');
       await page.locator('#search').press('Enter');
-      await page.locator('#dialog[open]').waitFor();
+      await page.locator('#dialog[open]').waitFor({timeout:8000}).catch(async e=>{console.error('Search diagnostics',await page.evaluate(()=>({search:document.getElementById('search').value,msg:document.getElementById('searchMsg').textContent,dialog:document.getElementById('dialog').open,title:document.getElementById('title').textContent})),errors);throw e;});
       assert.match(await page.locator('#title').innerText(),/40SP/);
+      console.log('PASS '+label+' zone search');
       await page.locator('#close').click();
       if(label==='mobile') await page.locator('#mobile').click();
       await page.locator('#search').fill('Działka 021503_5.0013.101/11');

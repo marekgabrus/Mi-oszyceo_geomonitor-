@@ -23,7 +23,13 @@ jobs:
           node-version: '22'
       - run: node scripts/verify-integrity.cjs
       - run: npm install --no-save --no-package-lock playwright@1.51.1
-      - run: npx playwright install --with-deps chromium
+      - name: Choose browser
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "GEOMONITOR_CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
       - name: Browser smoke tests
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 --directory dist > /tmp/geomonitor-http.log 2>&1 &
