@@ -592,7 +592,7 @@ function card(f) {
         .join("") +
       "<p>Projekt określa proponowane ramy planowania. Przy ocenie konkretnego zamierzenia sprawdź ustalenia obowiązującego MPZP.</p>" +
       src(p.source, "Dokumentacja konsultacyjna BIP") +
-      '<hr><button id="zonePDF">Pobierz PDF tej strefy</button> <button id="makeNote">Przygotuj uwagę</button> <button id="zoneLink">Kopiuj link do strefy</button>',
+      '<hr><button id="zonePDF">Pobierz PDF tej strefy</button> <button id="makeNote">Przygotuj uwagę</button> <button id="zoneLink">Kopiuj link do strefy</button> <a href="uwagi.html?zone='+encodeURIComponent(p.symbol)+'">Generator uwag</a>',
   );
   $("zonePDF").onclick=()=>zonePDF(f);
   $("makeNote").onclick = () => note(f);
@@ -944,9 +944,23 @@ $("search").oninput = () => {
     .join("");
   $("searchMsg").textContent = "";
 };
-$("search").onchange = search;
+// A modal changes focus, which can dispatch a nested change event.
+let searchInProgress = false;
+function submitSearch() {
+  if (!ready || searchInProgress) return;
+  searchInProgress = true;
+  try {
+    search();
+  } finally {
+    searchInProgress = false;
+  }
+}
+$("search").onchange = submitSearch;
 $("search").onkeydown = (e) => {
-  if (e.key === "Enter") search();
+  if (e.key !== "Enter" || e.isComposing) return;
+  // Do not let the default Enter action activate the newly focused modal button.
+  e.preventDefault();
+  submitSearch();
 };
 function copy(s) {
   const clip = navigator.clipboard;
@@ -1014,7 +1028,7 @@ function exportCanvas(symbol = null) {
   c.font = "bold 14px Arial";
   c.fillStyle = "#173e34";
   c.fillText(
-    "GeoMonitor · " +
+    "GeoMonitor v1.1.0 · " +
       modes[state.mode][1] +
       " · " +
       (symbol || "widok mapy")+" · "+beta,
@@ -1073,7 +1087,7 @@ async function printReport(title, body, symbol = null) {
     doc.setFontSize(15);
     doc.text(title, 13, 18);
     doc.setFontSize(10);
-    doc.text("Miłoszyceco · GeoMonitor v1.0.1 · 29.11.2026", 13, 27);
+    doc.text("Miłoszyceco · GeoMonitor v1.1.0 · dane 29.11.2026", 13, 27);
     let w = 184,
       h = (w * map.height) / map.width;
     if (h > 197) {
@@ -1101,7 +1115,7 @@ async function printReport(title, body, symbol = null) {
     for(let i=1;i<=doc.getNumberOfPages();i++){
       doc.setPage(i); doc.setFontSize(9); doc.text(beta+" · Pominięto OUZ",13,290);
     }
-    doc.save("2026-11-29_GeoMonitor_raport_v01.pdf");
+    doc.save("GeoMonitor_v1.1.0_raport.pdf");
   } catch (e) {
     toast("Błąd eksportu PDF: " + e.message);
   }
@@ -1116,7 +1130,7 @@ $("export").onclick = () => {
     exportCanvas().toBlob((blob) => {
       let a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "2026-11-29_GeoMonitor_mapa_v01.png";
+      a.download = "GeoMonitor_v1.1.0_mapa.png";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 3000);
     });
