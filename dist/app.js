@@ -592,10 +592,9 @@ function card(f) {
         .join("") +
       "<p>Projekt określa proponowane ramy planowania. Przy ocenie konkretnego zamierzenia sprawdź ustalenia obowiązującego MPZP.</p>" +
       src(p.source, "Dokumentacja konsultacyjna BIP") +
-      '<hr><button id="zonePDF">Pobierz PDF tej strefy</button> <button id="makeNote">Przygotuj uwagę</button> <button id="zoneLink">Kopiuj link do strefy</button> <a href="uwagi.html?zone='+encodeURIComponent(p.symbol)+'">Generator uwag</a>',
+      '<hr><button id="zonePDF">Pobierz PDF tej strefy</button> <button id="zoneLink">Kopiuj link do strefy</button>',
   );
   $("zonePDF").onclick=()=>zonePDF(f);
-  $("makeNote").onclick = () => note(f);
   $("zoneLink").onclick = () => share();
 }
 function riskCard(r, open = true) {
@@ -621,53 +620,9 @@ function riskCard(r, open = true) {
       ["Aktualizacja", r.updated],
     ]) +
       sourceList(r.sources) +
-      '<hr><button id="risklink">Kopiuj link do wpisu</button> ' +
-      (f ? '<button id="riskNote">Przygotuj uwagę</button>' : ""),
+      '<hr><button id="risklink">Kopiuj link do wpisu</button>',
   );
   $("risklink").onclick = share;
-  if (f) $("riskNote").onclick = () => note(f, r);
-}
-function note(f, r) {
-  let p = f.properties;
-  let legal = (evidence.legal || []).map((l) => l.text).join("\n");
-  let body = [
-    "Projekt uwagi do projektu planu ogólnego gminy Jelcz-Laskowice",
-    "Obszar: " + p.symbol + " – " + p.name + ".",
-    "W projekcie w profilu podstawowym wskazano: " + p.basic.join(", ") + ".",
-    ...limits(p).map((a) => a[0] + ": " + a[1]),
-    "Wniosek: proszę o ponowną analizę granic i profilu strefy " +
-      p.symbol +
-      " w odniesieniu do sąsiedniej zabudowy i funkcji określonych w obowiązujących MPZP.",
-    r?.status === "POTWIERDZONE"
-      ? r.action
-      : "Proponowana korekta granic lub profilu: [uzupełnij proponowane rozwiązanie].",
-    "Uzasadnienie: [opisz wpływ na wskazany teren i swoje argumenty].",
-    r?.status === "POTWIERDZONE" ? r.old+" "+r.proposed : "",
-    legal,
-    ...evidence.sources.filter(s=>["UPZP","FORM",...(r?.sources||[])].includes(s.id)).map(s=>s.title+" · "+s.url),
-    "Źródło danych: " + p.source,
-    ...p.plans.map((a) => byPlan.get(a.id)?.properties.source).filter(Boolean),
-    "Mapa poglądowa w załączniku. Dane POG z 09.11.2026. Parametry: POTWIERDZONE w GML.",
-  ]
-    .filter(Boolean)
-    .join("\n\n");
-  modal(
-    "Projekt uwagi",
-    "KONSULTACJE SPOŁECZNE",
-    '<p>Uzupełnij wniosek i uzasadnienie. Tekst i mapę możesz dołączyć do oficjalnego formularza.</p><textarea id="noteText"></textarea><p>' +
-      src(
-        "https://www.gov.pl/web/rozwoj-technologia/formularz-pisma-dotyczacego-aktu-planowania-przestrzennego",
-        "Oficjalny formularz pisma dotyczącego aktu planowania przestrzennego",
-      ) +
-      '</p><button id="copyNote">Kopiuj tekst</button> <button id="printNote">Pobierz PDF z mapą</button>',
-  );
-  $("noteText").value = body;
-  $("copyNote").onclick = () => copy($("noteText").value);
-  $("printNote").onclick = () =>
-    printReport(
-      "Projekt uwagi · " + p.symbol,
-      "<pre>" + esc($("noteText").value) + "</pre>",
-    );
 }
 function isPlanSide(x) {
   return (state.mode === "swipe" && x < W * state.cut) ||
