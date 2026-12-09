@@ -1,41 +1,21 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob: data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><title>GeoMonitor – generator uwag</title><link rel="icon" href="data:,"><link rel="stylesheet" href="uwagi.css"></head>
-<body><header><a href="index.html">GeoMonitor · mapa</a><span>MIŁOSZYCECO · v1.1.0</span></header>
-<main><h1>Przygotuj uwagę do planu ogólnego</h1>
-<p class="notice">BETA – projekt pisma do samodzielnej weryfikacji. Nie jest usługą urzędu. Projekt POG z 09.11.2026 nie zmienia automatycznie obowiązujących MPZP. Dane nie obejmują OUZ; warstwa obrębu Miłoszyce zawiera 2911 rekordów z 2912 zgłoszonych przez WFS przy pobraniu. Brak wyniku nie wyklucza istnienia działki. Identyfikator sprawdź w <a href="https://www.geoportal.gov.pl/" target="_blank" rel="noopener noreferrer">Geoportalu</a>. <a href="https://jelcz-laskowice.pl/aktualnosci/przystepujemy-do-konsultacji-planu-ogolnego-gminy.html" target="_blank" rel="noopener noreferrer">Komunikat gminy: termin 10.12.2026</a>. <a href="https://bip.jelcz-laskowice.pl/a,25098,3konsultacje-spoleczne.html" target="_blank" rel="noopener noreferrer">BIP – sprawdź aktualność</a>.</p>
-<nav aria-label="Etapy"><ol id="steps"><li>Obszar</li><li>Postulat</li><li>Uzasadnienie</li><li>Dane</li><li>Dokumenty</li></ol></nav>
-<p id="error" role="alert" hidden></p>
-<section id="step1"><h2>1. Jakiego terenu dotyczy uwaga?</h2>
-<p>Wyszukaj adres, działkę lub strefę. Możesz wskazać kilka całych działek, całe strefy albo prostokątny obszar. Wybieraj teren, którego dotyczy postulat, niekoniecznie własną nieruchomość.</p>
-<label for="lookup">Adres, symbol strefy, numer lub identyfikator działki</label><div class="row"><input id="lookup" autocomplete="off" placeholder="np. 40SP, 101/11, Kochanowskiego"><button id="find">Szukaj</button></div><div id="matches" aria-live="polite"></div>
-<div class="row"><label for="pickMode">Kliknięcie mapy</label><select id="pickMode"><option value="parcel">Wybierz działkę</option><option value="zone">Wybierz strefę POG</option><option value="rectangle">Zaznacz prostokąt (2 narożniki)</option><option value="pan">Przesuń środek mapy</option></select></div>
-<div class="row"><button id="zoomIn">Przybliż +</button><button id="zoomOut">Oddal −</button><button id="centerSelection">Pokaż wybrane</button><button id="resetSelection">Wyczyść wybór</button></div>
-<canvas id="selectionMap" width="1000" height="650" aria-label="Mapa poglądowa wyboru obszaru. Alternatywa dostępna przez wyszukiwarkę."></canvas>
-<p id="mapCaption" class="muted">Dane się wczytują…</p><p class="legend"><span>■ POG – kolory stref</span> · <span>— granice działek</span> · <span>– – zasięgi MPZP</span> · <strong>Pomarańczowy – obszar uwagi</strong></p>
-<div id="selected" aria-live="polite"></div>
-<label for="areaText">Dodatkowy opis obszaru / teren poza dostępnymi danymi (opcjonalnie)</label><textarea id="areaText" maxlength="1000" rows="3" placeholder="np. fragment wskazanego terenu od strony ul. …"></textarea><p class="muted">Przy uwadze ogólnej wystarczy opis. Jeśli granice działek nie są pewne, wpisz sprawdzony opis lub identyfikator ręcznie. Generator nie wyznacza prawnych granic nieruchomości.</p>
-</section>
-<section id="step2" hidden><h2>2. Czego oczekujesz?</h2><p>Wybierz postulat i zagadnienia do sprawdzenia. Są to neutralne propozycje, nie zatwierdzone stanowiska prawników.</p><div id="topics"></div>
-<label for="goal">Oczekiwana zmiana</label><select id="goal"><option value="">Wybierz…</option><option value="reduce">Ograniczyć zasięg strefy gospodarczej</option><option value="buffer">Rozważyć wydzielenie pasa zieleni izolacyjnej</option><option value="change">Zmienić granice lub profil strefy</option><option value="limits">Zmienić parametry zabudowy</option><option value="housing">Zachować możliwość funkcji mieszkaniowej</option><option value="own">Własny postulat</option></select>
-<label for="detail">Własne żądanie / konkretne parametry, granice lub funkcje</label><textarea id="detail" rows="4" maxlength="3000"></textarea><p class="muted">Nie wpisuj tutaj danych osobowych. Możesz doprecyzować oczekiwaną zmianę bez wymyślania nowych symboli stref.</p></section>
-<section id="step3" hidden><h2>3. Sprawdź treść uwagi</h2><p>Wygenerowany szkic opiera się na danych projektu, nie na prognozie oddziaływania konkretnej inwestycji. Zmień treść, aby odzwierciedlała Twoje rzeczywiste zastrzeżenia.</p>
-<button id="regenerate">Odtwórz szkic z wybranych danych</button><div id="facts"></div>
-<label for="shortText">Pkt 7.1 – treść pisma (maks. 1000 znaków)</label><textarea id="shortText" rows="7" maxlength="1000"></textarea><p id="count" class="muted"></p>
-<label for="justification">Załącznik 1 – szczegółowe uzasadnienie (bez danych osobowych)</label><textarea id="justification" rows="12" maxlength="30000"></textarea><p class="muted">Dłuższe uzasadnienie pozostaje w załączniku. Opcjonalne tabele 7.2 i 7.3 pozostają puste: teren, identyfikatory i żądanie są opisane w pkt 7.1 oraz w załączniku. Sprawdź i usuń dane osobowe z załączników (przypis 9 wzoru).</p>
-</section>
-<section id="step4" hidden><h2>4. Dane składającego pismo</h2><p class="notice">Dane nie są zapisywane w pamięci trwałej, wysyłane do serwera ani do AI. Są przetwarzane w tej karcie. Pobrany formularz zawiera dane osobowe – nie udostępniaj go publicznie.</p>
-<div id="applicantFields"></div><label for="owner">Czy jesteś właścicielem lub użytkownikiem wieczystym nieruchomości objętej uwagą?</label><select id="owner"><option value="">Wybierz…</option><option value="yes">Tak</option><option value="no">Nie</option></select>
-<label for="consent">Pkt 8. Zgoda na korespondencję elektroniczną</label><select id="consent"><option value="">Wybierz…</option><option value="yes">Wyrażam zgodę</option><option value="no">Nie wyrażam zgody</option></select>
-<label class="check"><input type="checkbox" id="differentAddress"> Inny adres korespondencyjny (opcjonalnie)</label><div id="correspondenceFields" hidden></div>
-<label class="check"><input type="checkbox" id="hasProxy"> Składam przez pełnomocnika (opcjonalnie)</label><div id="proxyBox" hidden><label for="proxyType">Rodzaj pełnomocnictwa</label><select id="proxyType"><option value="represent">Pełnomocnik</option><option value="delivery">Pełnomocnik do doręczeń</option></select><div id="proxyFields"></div><label class="check"><input id="proxyAttached" type="checkbox"> Dołączę pełnomocnictwo</label><label class="check"><input id="feeAttached" type="checkbox"> Dołączę potwierdzenie opłaty, jeśli jest wymagana</label><p class="muted">Dokumenty pełnomocnictwa i potwierdzenie opłaty dołączasz samodzielnie.</p></div>
-</section>
-<section id="step5" hidden><h2>5. Pobierz i sprawdź dokumenty</h2><p>Organ: Burmistrz Jelcza-Laskowic. Rodzaj pisma 2.2 – uwaga do konsultowanego projektu aktu, rodzaj aktu 3.1 – plan ogólny gminy.</p><div id="review"></div>
-<label class="check"><input type="checkbox" id="confirm"> Sprawdziłem treść, obszar, dane i załączniki oraz aktualność konsultacji. W załącznikach nie umieściłem danych osobowych poza danymi z pkt 4–6.</label>
-<div class="row"><button id="download" class="primary">Pobierz komplet ZIP</button><button id="downloadPdf">Pobierz sam formularz PDF</button><button id="downloadDocx">Pobierz sam formularz DOCX</button></div>
-<p class="muted">Zalecane: pobierz ZIP, który zawiera formularz oraz załączniki. Sam formularz nie zawiera załączników.</p><p id="status" role="status"></p><p>Nie wysyłamy pisma. Przy składaniu papierowym podpisz i wpisz datę w pkt 10. Przy elektronicznym sprawdź kanał i wymogi wskazane w ogłoszeniu. Wydruk lub PDF obejrzyj przed złożeniem. <a href="https://www.gov.pl/web/rozwoj-technologia/formularz-pisma-dotyczacego-aktu-planowania-przestrzennego" target="_blank" rel="noopener noreferrer">Wzór ministerstwa i instrukcje</a>.</p>
-<p><a href="forms/official.pdf" download>Pobierz pusty oficjalny PDF</a> · <a href="forms/official.docx" download>Pobierz pusty oficjalny DOCX</a></p></section>
-<div class="actions"><button id="back" disabled>Wstecz</button><button id="next" class="primary" disabled>Dalej</button><button id="erase">Usuń wszystkie dane</button></div>
-</main><footer>GeoMonitor – inicjatywa społeczna. Dane projektowe z 29.11.2026. Generator nie zastępuje konsultacji prawnej.</footer>
-<script src="vendor/polygon-clipping.js"></script><script src="geometry.js"></script><script src="vendor/pdf-lib.min.js"></script><script src="vendor/fontkit.umd.min.js"></script><script src="vendor/jszip.min.js"></script><script src="uwagi-export.js"></script><script src="uwagi.js"></script></body></html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>GeoMonitor – generator uwag wyłączony</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="uwagi.css">
+</head>
+<body>
+<header><a href="index.html">GeoMonitor · mapa</a><span>MIŁOSZYCECO</span></header>
+<main>
+<h1>Generator uwag jest wyłączony</h1>
+<p class="notice">Przygotowywanie uwag za pomocą GeoMonitora jest obecnie niedostępne. Mapa i narzędzia analizy pozostają dostępne.</p>
+<p>Aktualne informacje o konsultacjach i sposobach składania uwag znajdziesz w <a href="https://bip.jelcz-laskowice.pl/a,25098,3konsultacje-spoleczne.html">BIP gminy Jelcz-Laskowice</a>.</p>
+<p><a href="index.html">Wróć do mapy</a></p>
+</main>
+</body>
+</html>
